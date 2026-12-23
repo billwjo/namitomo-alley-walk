@@ -37,7 +37,6 @@ export default {
       c.u.uSplit.value = Math.sign(c.x) * near * middle * 0.55
       energy += Math.abs(c.v)
     }
-    if (presence > 0.01 || this.loud) this.sound.level('gust', Math.min(0.14, energy * 0.008))
-    this.loud = presence > 0.01
+    this.sound.level('gust', presence * Math.min(0.05, energy * 0.003))   // always set, so it fades out as you leave
   },
 }

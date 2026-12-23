@@ -53,6 +53,6 @@ export default {
     for (const { d, e, pane } of this.doors) { d.position.set(e * (W / 4 + this.open * (W / 2 - 0.08)), 0, 0.12); pane.glow = 0.12 + this.open * 0.2 }
     this.rain.visible = this.open > 0.02
     if (this.rain.visible) for (const { m, v } of this.drops) { m.position.y -= v * dt; if (m.position.y < 0) m.position.y = 6 }
-    this.sound.level('rain', this.open * 0.05 * MathUtils.smoothstep(journey.s, 52, 68))
+    this.sound.level('rain', this.open * 0.02 * MathUtils.smoothstep(journey.s, 52, 68))
   },
 }

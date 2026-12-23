@@ -88,6 +88,6 @@ export default {
       const over = lift > 0.2 || Math.random() < 0.5, at = new Vector3(over ? bx - 0.05 : -1.0, over ? 1.12 + lift * 0.45 : 1.36, -1.68)
       for (let i = 0; i < 3; i++) this.alley.steam.puff(at.clone().applyMatrix4(this.frame), (over ? 0.2 : 0.14) + lift * 0.24, 0.35 + lift * 0.35)
     }
-    this.sound.level('hiss', presence * lift * 0.09)
+    this.sound.level('hiss', presence * lift * 0.03)
   },
 }

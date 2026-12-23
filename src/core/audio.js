@@ -17,10 +17,10 @@ export class Sound {
       return { f, g }
     }
     this.air = loop(180, 0.4)
-    this.air.g.gain.setTargetAtTime(0.05, c.currentTime, 2)
-    this.gust = loop(500, 0.8)
-    this.hiss = loop(5200, 0.7)
-    this.rain = loop(2600, 0.3)
+    this.air.g.gain.setTargetAtTime(0.02, c.currentTime, 2)
+    this.gust = loop(380, 0.8)
+    this.hiss = loop(2800, 0.7)
+    this.rain = loop(1400, 0.5)
   }
 
   toggle() {
