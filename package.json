@@ -1,0 +1,20 @@
+{
+  "name": "alley-walk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@fontsource/shippori-mincho": "^5.3.1",
+    "@fontsource/yuji-boku": "^5.3.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}
