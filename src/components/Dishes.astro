@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro'
+import copy from '../data/copy.json'
+import { link } from './url.js'
+const { tab } = Astro.props, drinks = tab === 'drinks'
+---
+<Base title={drinks ? 'Drinks' : 'Menu'}>
+  <main>
+    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <h1>Menu</h1>
+    <nav class="tabs" aria-label="Menu sections">
+      <a href={link('menu/')} aria-current={drinks ? undefined : 'page'}>Food</a>
+      <a href={link('menu/drinks/')} aria-current={drinks ? 'page' : undefined}>Drinks</a>
+    </nav>
+    <p class="note">{copy.menuNote}</p>
+    {copy[drinks ? 'drinks' : 'food'].map(part => (
+      <section>
+        <h2>{part.name} <span lang="ja">{part.ja}</span></h2>
+        <dl class="credits">
+          {part.items.map(d => (
+            <div><dt lang="ja">{d.ja}</dt><dd><strong>{d.name}</strong> <span class="price">[$]</span><p>{d.text}</p></dd></div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </main>
+</Base>

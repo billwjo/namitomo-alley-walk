@@ -1,0 +1,34 @@
+{
+  "title": "NomiTomo, Gyokai Ramen and Japanese Street Food",
+  "facts": { "address": "[Street address]", "hours": "[Opening hours]", "phone": "[Phone]", "email": "[Email]", "instagram": "[@handle]" },
+  "menuNote": "Sample dishes. NomiTomo’s real menu and prices go here.",
+  "food": [
+    { "name": "Gyokai Ramen", "ja": "魚介ラーメン", "items": [
+      { "ja": "魚介醤油ラーメン", "name": "Gyokai Shoyu", "text": "Seafood broth with soy sauce. Start here." },
+      { "ja": "魚介豚骨ラーメン", "name": "Gyokai Tonkotsu", "text": "Seafood and pork bone broth, thick and savory." },
+      { "ja": "煮干しラーメン", "name": "Niboshi Ramen", "text": "Dried sardine broth. For people who like fish to taste like fish." },
+      { "ja": "魚介つけ麺", "name": "Gyokai Tsukemen", "text": "Noodles on one side, strong seafood dip on the other." } ] },
+    { "name": "Yakitori & Oden", "ja": "焼き鳥・おでん", "items": [
+      { "ja": "ねぎま", "name": "Negima", "text": "Chicken thigh and scallion on a skewer." },
+      { "ja": "つくね", "name": "Tsukune", "text": "Chicken meatball on a skewer." } ] }
+  ],
+  "drinks": [
+    { "name": "Drinks", "ja": "お飲み物", "items": [
+      { "ja": "日本酒", "name": "Sake", "text": "Pour for your friend, let them pour for you." },
+      { "ja": "ハイボール", "name": "Highball", "text": "Whisky and soda." },
+      { "ja": "コーヒー", "name": "Coffee", "text": "Hot, from the slow end of the alley." },
+      { "ja": "クリームソーダ", "name": "Cream Soda", "text": "As green as a traffic light." } ] }
+  ],
+  "about": {
+    "headline": "Your drinking buddy has a place",
+    "body": [
+      "NomiTomo comes from <span lang=\"ja\">飲み友</span>, short for <span lang=\"ja\">飲み友達</span>: a friend you drink with. Maybe you’ve never seen their apartment. You do know what they order, and they know when to change the subject. We named the place after that person.",
+      "We built it as a yokocho, the kind of narrow side alley where small bars and kitchens sit shoulder to shoulder. Ours is indoors. Start at the <span lang=\"ja\">たばこ</span> stand and wander: there’s a sake counter, a kissaten, a cart, a dining room and a pachinko corner.",
+      "The bowl to know is gyokai ramen. Gyokai means seafood, and the broth is built on things like dried sardines, mackerel or bonito. Many shops blend it with pork or chicken stock for body. It smells of the sea and tastes deeply savory."
+    ],
+    "pull": "Come alone if you like. The name is a promise."
+  },
+  "team": { "headline": "The people pouring", "people": [ { "role": "Chef Partner", "name": "Tomotsugu Kubo" }, { "role": "Art Director", "name": "Sophia Uehara" } ] },
+  "contact": { "headline": "Tell us when you’re coming", "body": "Call or write and we’ll look for a seat. If you’re bringing a crowd, warn us first so we can find the chairs." },
+  "lost": "Wrong alley. Nothing down here but a vending machine. Head back and we’ll find you a seat."
+}

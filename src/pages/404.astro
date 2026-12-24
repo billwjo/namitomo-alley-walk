@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro'
+import copy from '../data/copy.json'
+import { link } from '../components/url.js'
+const [first, ...rest] = copy.lost.split('. ')
+---
+<Base title="Wrong alley">
+  <main>
+    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <h1>{first}</h1>
+    <p class="lead">{rest.join('. ')}</p>
+  </main>
+</Base>

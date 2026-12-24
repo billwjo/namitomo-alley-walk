@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro'
+import copy from '../data/copy.json'
+import { link } from '../components/url.js'
+import rooms from '../data/rooms.json'
+const { headline, body, pull } = copy.about
+---
+<Base title="About">
+  <main>
+    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <h1>{headline}</h1>
+    <div class="story">{body.map(p => <p set:html={p} />)}</div>
+    <p class="pull">{pull}</p>
+    <ul class="photos">
+      {rooms.map(r => <li><img src={link(`rooms/${r.id}-s.webp`)} alt={r.alt} width="1400" height="788" loading="lazy" /></li>)}
+    </ul>
+  </main>
+</Base>

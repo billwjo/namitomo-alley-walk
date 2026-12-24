@@ -1,0 +1,8 @@
+[
+  { "id": "sake", "name": "Sake Bar", "glow": [1.0, 0.56, 0.24], "focus": -0.12, "near": 3.25, "far": 6.4, "alt": "Seven guests sit with their backs to us at a long wooden counter. Behind it one cook pours sake and another plates food, under a painted sign." },
+  { "id": "host", "name": "Host Stand", "glow": [1.0, 0.66, 0.36], "focus": -0.3, "near": 3.2, "far": 8.5, "alt": "A host in an apron smiles from a small tobacco kiosk hung with toys and carp streamers. A couple waits in front, and the alley runs on behind them." },
+  { "id": "kissaten", "name": "Kissaten", "glow": [1.0, 0.72, 0.46], "focus": -0.42, "near": 3.3, "far": 5.4, "alt": "Two couples talk over coffee, toast and a green cream soda at wooden tables, against a cream wall with framed pictures." },
+  { "id": "yatai", "name": "Yatai Cart", "glow": [1.0, 0.42, 0.18], "focus": 0.0, "near": 3.2, "far": 6.6, "alt": "Guests squeeze onto benches around a red-roofed food cart while the cook turns skewers over smoking coals." },
+  { "id": "donburi", "name": "Donburi", "glow": [1.0, 0.8, 0.56], "focus": -0.3, "near": 3.4, "far": 5.8, "alt": "Four people eat rice bowls at two small tables, below a wall covered in handwritten menu strips and posters." },
+  { "id": "pachinko", "name": "Pachinko", "glow": [1.0, 0.5, 0.3], "focus": 0.05, "near": 3.0, "far": 6.0, "alt": "Players sit at glowing slot and pachinko machines in a small room with orange striped wallpaper." }
+]

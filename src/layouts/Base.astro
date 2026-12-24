@@ -1,0 +1,54 @@
+---
+import '@fontsource/libre-caslon-condensed/latin-500.css'
+import '@fontsource/covered-by-your-grace/latin-400.css'
+import '@fontsource/arimo/latin-400.css'
+import '@fontsource/arimo/latin-700.css'
+import '@fontsource/zen-kaku-gothic-new/400.css'
+import '@fontsource/zen-kaku-gothic-new/900.css'
+import '../styles/site.css'
+import OpenMenu from '../components/OpenMenu.astro'
+import copy from '../data/copy.json'
+import { link } from '../components/url.js'
+const { title, page = 'inner' } = Astro.props
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title ? `${title} · NomiTomo` : copy.title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#050505" />
+  </head>
+  <body class={page}>
+    <header class="top">
+      <a class="wordmark" href={link()} data-alley>NomiTomo</a>
+      <a class="open" href={link('menu/')} id="open-menu">Menu</a>
+    </header>
+    <slot />
+    <OpenMenu />
+    <script>
+      const menu = document.getElementById('menu') as HTMLDialogElement, open = document.getElementById('open-menu')!
+      const onAlley = document.body.classList.contains('alley')
+
+      open.setAttribute('aria-haspopup', 'dialog')
+      open.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault(); menu.showModal()
+      })
+      menu.addEventListener('close', () => open.focus())
+
+      // Leaving the alley remembers the room, so the way back leads to the same one.
+      const room = () => { try { return sessionStorage.getItem('room') || '' } catch { return '' } }
+      if (onAlley) addEventListener('pagehide', () => { try { sessionStorage.setItem('room', location.hash) } catch {} })
+      document.querySelectorAll<HTMLAnchorElement>('[data-alley]').forEach(a => {
+        if (!onAlley) { a.hash = room(); return }
+        a.addEventListener('click', e => { e.preventDefault(); if (menu.open) menu.close() })
+      })
+
+      // Have the photocopy ready, so the menu can cut straight in.
+      addEventListener('load', () => setTimeout(() => menu.querySelectorAll('img').forEach(i => { new Image().src = i.src }), 1500))
+    </script>
+  </body>
+</html>

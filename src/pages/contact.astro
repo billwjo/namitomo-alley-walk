@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro'
+import copy from '../data/copy.json'
+import { link } from '../components/url.js'
+const { headline, body } = copy.contact, f = copy.facts
+const rows = [['Address', f.address], ['Hours', f.hours], ['Phone', f.phone], ['Email', f.email], ['Instagram', f.instagram]]
+---
+<Base title="Contact">
+  <main>
+    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <h1>{headline}</h1>
+    <p class="lead">{body}</p>
+    <dl class="credits facts-list">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+  </main>
+</Base>

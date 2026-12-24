@@ -1,13 +1,12 @@
-# NomiTomo alley
+# NomiTomo
+
+A walk down a covered alley with six rooms, plus Menu, About, Team and Contact. Astro and three.js.
 
     npm install
-    npm run dev      # work on it
-    npm run build    # static site in dist/, for any web host
+    npm run dev
+    npm run build        # BASE=/sub-folder npm run build when it is not served from the root
 
-- `src/config.js` – length of the alley, where it ends, how far ahead lanterns light
-- `src/world/ink.js` – surface shader: two-tone light, textures, wet ground
-- `src/world/film.js` – outlines, glow, grain, dust, mask views (strengths in `LOOK`)
-- `src/world/art.js` – placeholder artwork, to be swapped for real illustrations
-- `src/waypoints/` – one file per stop; order is set in `index.js`
-
-Opening with `npm run dev` exposes `window.alley` in the console for debugging.
+- `src/data/copy.json` – every word on the pages. Text in [square brackets] is still needed from the restaurant.
+- `src/data/rooms.json` – the rooms: order, phone crop (`focus`), depth (`near`, `far`), description
+- `src/alley/` – `walk.js` how you move, `eye.js` the camera, `rooms.js` photographs with depth, `street.js` timber, lanterns and floor, `film.js` the film stock (`LOOK`)
+- `npm run prep` – makes the web pictures from the raw stills, which are not in this repo

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import rooms from '../data/rooms.json'
+import { link } from '../components/url.js'
+---
+<Base page="alley">
+  <main class="picture">
+    <h1 class="sr-only">NomiTomo</h1>
+    <canvas id="alley" tabindex="-1" aria-hidden="true"></canvas>
+    <ol class="stills">
+      {rooms.map((r, i) => (
+        <li id={r.id}>
+          <img src={link(`rooms/${r.id}-s.webp`)} alt={r.alt} width="1400" height="788" loading={i ? 'lazy' : 'eager'} />
+          <p>{r.name}</p>
+        </li>
+      ))}
+    </ol>
+  </main>
+  <footer class="bottom">
+    <nav id="track" aria-label="Rooms">
+      <span class="line"><span id="playhead"></span></span>
+      {rooms.map((r, i) => <a class="room" data-i={i} href={`#${r.id}`}>{r.name}</a>)}
+    </nav>
+  </footer>
+  <p id="said" class="sr-only" aria-live="polite"></p>
+  <script>
+    import '../alley/main.js'
+  </script>
+</Base>

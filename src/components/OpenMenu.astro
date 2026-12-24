@@ -1,0 +1,19 @@
+---
+import copy from '../data/copy.json'
+import { link } from './url.js'
+const { address, hours } = copy.facts
+---
+<dialog id="menu" aria-label="Menu">
+  <img class="print" src={link('print/bar.webp')} alt="" width="1600" height="900" loading="lazy" />
+  <nav class="words" aria-label="Pages">
+    <a href={link('menu/')}>Menu</a>
+    <a href={link('about/')}>About</a>
+    <a href={link('team/')}>Team</a>
+    <a href={link('contact/')}>Contact</a>
+  </nav>
+  <img class="snap cart" src={link('print/cart.webp')} alt="" width="560" height="370" loading="lazy" />
+  <img class="snap sign" src={link('print/sign.webp')} alt="" width="480" height="320" loading="lazy" />
+  <p class="cheers" lang="ja">乾杯</p>
+  <p class="facts">{address}<br />{hours}</p>
+  <a class="leave" href={link()} data-alley>back to the alley</a>
+</dialog>
