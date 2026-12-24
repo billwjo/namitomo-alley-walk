@@ -14,7 +14,7 @@ export class Eye {
     this.pace += (Math.abs(walk.v) - this.pace) * (1 - Math.exp(-dt * 6))
     const near = Math.round(walk.at), i = mod(near, N), s = side(i), off = Math.abs(walk.at - near)
     this.ahead += ((this.straight ? 1 : 0) - this.ahead) * (1 - Math.exp(-dt * 2.6))   // walking in and out you look down the street
-    const turn = 1 - smoothstep(off, .05, .46), w = this.facing = calm ? 1 : smoothstep(turn, 0, 1) * (1 - smoothstep(this.pace, .95, 1.9)) * (1 - smoothstep(this.ahead, 0, 1))
+    const turn = 1 - smoothstep(off, .10, .5), w = this.facing = calm ? 1 : smoothstep(turn, 0, 1) * (1 - smoothstep(this.pace, .95, 1.9)) * (1 - smoothstep(this.ahead, 0, 1))
     this.steps += Math.abs(walk.v) * dt * PITCH
     const { x, y } = this.look, free = 1 - w, lean = calm ? 0 : .15 * w
 

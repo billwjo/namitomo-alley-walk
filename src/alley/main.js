@@ -95,6 +95,7 @@ function start() {
     rooms.update(dt, walk.at, playing && place !== 'film')
     const covered = place === 'film' && reel.ready && reel.alpha >= 1
     const camera = eye.update(dt, walk, pointer, W / H, calm)
+    rooms.face(camera.position.z)
     under.projectionMatrix.copy(camera.projectionMatrix); under.projectionMatrixInverse.copy(camera.projectionMatrixInverse)
     under.matrixWorld.multiplyMatrices(flip, camera.matrixWorld); under.matrixWorldInverse.copy(under.matrixWorld).invert(); under.matrixWorldAutoUpdate = false
     if (!covered) { street.floors.visible = false; renderer.setRenderTarget(mirror); renderer.render(scene, under); street.floors.visible = true }

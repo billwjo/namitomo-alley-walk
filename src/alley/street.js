@@ -104,7 +104,7 @@ export function buildStreet() {
     g.add(new Mesh(frame, wood), new Mesh(line, black))
     const put = ([geo, mat], [x, y, z], n) => { const m = new Mesh(geo, mat); m.position.set(x, y, z); m.userData.n = n; swing.push(m); g.add(m) }
     hang.red.forEach((p, n) => put(red, p, n)); hang.cream.forEach((p, n) => put(cream, p, n + 7)); hang.small.forEach((p, n) => put(n % 3 ? tiny : tinyRed, p, n * 1.7))
-    const f = new Mesh(new PlaneGeometry(9, LOOP).rotateX(-Math.PI / 2), stone); f.position.z = k * LOOP - LOOP / 2 + PITCH / 2; floors.add(f)
+    const f = new Mesh(new PlaneGeometry(16, LOOP).rotateX(-Math.PI / 2), stone); f.position.z = k * LOOP - LOOP / 2 + PITCH / 2; floors.add(f)
   }
   return {
     solid, floors, stone,

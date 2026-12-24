@@ -6,6 +6,7 @@ import { clip, moving } from './reel.js'
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 const load = file => new ImageLoader().loadAsync(base + 'rooms/' + file)
 const RELIEF = .5         // 1 is the true depth of the room; less keeps people from stretching when seen from the side
+export const SWING = .44   // radians, about 25 degrees
 const ease = (x, a, b) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 /**
@@ -69,10 +70,21 @@ export class Rooms {
     })
     const g = relief(deep, r, this.small ? 160 : 256, this.small ? 90 : 144), s = side(i)
     for (const k of [1, 0, -1]) {
-      const m = new Mesh(g, r.material); m.position.set(-s * (STAND - HALF), EYE, -i * PITCH + k * LOOP); m.rotation.y = -s * Math.PI / 2
+      const m = new Mesh(g, r.material); m.position.set(-s * (STAND - HALF), EYE, -i * PITCH + k * LOOP); m.rotation.y = -s * Math.PI / 2; m.userData = { s, z: m.position.z }
       this.group.add(m); r.meshes.push(m)
     }
     r.ready = 1
+  }
+  /**
+   * A photograph has no sides, so a room you are not in front of swings towards you, hinged on its far edge.
+   * The post beside it hides the gap. Within half a metre of the middle it is dead straight: the supplied picture.
+   */
+  face(z) {
+    for (const r of this.list) for (const m of r.meshes) {
+      const { s, z: home } = m.userData, d = z - home, way = Math.sign(d) || 1, a = s * way * SWING * ease(Math.abs(d), .5, 4.5)
+      const ex = s * HALF, ez = home - way * PICTURE[0] / 2, x = -s * (STAND - HALF) - ex, b = home - ez, c = Math.cos(a), n = Math.sin(a)
+      m.position.set(ex + x * c + b * n, EYE, ez - x * n + b * c); m.rotation.y = -s * Math.PI / 2 + a
+    }
   }
   /** Rooms within two steps move; the rest wait. */
   update(dt, at, playing) {
