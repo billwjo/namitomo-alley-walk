@@ -15,5 +15,9 @@ const { address, hours } = copy.facts
   <img class="snap sign" src={link('print/sign.webp')} alt="" width="480" height="320" loading="lazy" />
   <p class="cheers" lang="ja">乾杯</p>
   <p class="facts">{address}<br />{hours}</p>
-  <a class="leave" href={link()} data-alley>back to the alley</a>
+  <p class="leave">
+    <button type="button" data-pause hidden>Pause</button>
+    <a href={link()} data-film>back to the film</a>
+    <a href={link('#sake')} data-alley>back to the alley</a>
+  </p>
 </dialog>

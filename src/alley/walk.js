@@ -6,18 +6,19 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v))
 export class Walk {
   constructor(start = 0, calm = false) {
     this.at = this.want = this.home = start; this.calm = calm
-    this.v = 0; this.held = false; this.quiet = 0; this.glide = null; this.arrived = null
+    this.v = 0; this.held = false; this.quiet = 0; this.glide = null; this.arrived = null; this.locked = false
   }
   get resting() { return !this.glide && !this.held && this.at === Math.round(this.at) }
   get room() { return mod(Math.round(this.at), N) }
 
   /** Scroll or drag, in rooms. */
   push(d) {
+    if (this.locked) return
     if (this.calm) { this.pent = (this.pent ?? 0) + d; if (Math.abs(this.pent) > .3) { this.step(Math.sign(this.pent)); this.pent = 0 } return }
     if (this.glide) { this.glide = null; this.want = this.at }
     this.want = clamp(this.want + d, this.at - 1.6, this.at + 1.6); this.quiet = 0
   }
-  hold() { this.held = true; if (this.glide) { this.glide = null; this.want = this.at } }
+  hold() { if (this.locked) return; this.held = true; if (this.glide) { this.glide = null; this.want = this.at } }
   release() { if (this.held) { this.held = false; if (!this.calm) this.settle() } }
 
   /** Never rest between two rooms: past 16% of the way goes on, less goes back. */
@@ -25,8 +26,11 @@ export class Walk {
     const from = this.home, d = this.want - from, whole = Math.trunc(d), part = d - whole
     this.go(from + whole + (Math.abs(part) > .16 ? Math.sign(part) : 0), clamp(.9 + Math.abs(this.want - this.at) + (1 - Math.abs(part)) * 1.1, .9, 2.4))
   }
-  step(d) { this.go((this.glide ? this.glide.to : Math.round(this.at)) + d) }
-  goRoom(i) { let d = mod(i - this.at, N); if (d > N / 2) d -= N; this.go(Math.round(this.at + d)) }
+  step(d) { if (!this.locked) this.go((this.glide ? this.glide.to : Math.round(this.at)) + d) }
+  goRoom(i) { if (this.locked) return; let d = mod(i - this.at, N); if (d > N / 2) d -= N; this.go(Math.round(this.at + d)) }
+
+  /** Put the visitor somewhere at once, facing whatever is there. */
+  place(at) { this.at = this.want = at; this.home = Math.round(at); this.glide = null; this.held = false; this.v = 0; this.quiet = 0 }
 
   go(to, time) {
     if (this.calm) { this.at = this.want = this.home = to; this.v = 0; this.arrived?.(this.room); return }

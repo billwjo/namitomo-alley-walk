@@ -6,14 +6,15 @@ const ZOOM = 1.045       // slightly inside the photograph, so its faded edge ne
 
 /** Looks down the street while you walk and turns to face a room as you come to rest. */
 export class Eye {
-  constructor() { this.camera = new PerspectiveCamera(50, 1, .06, 60); this.look = { x: 0, y: 0 }; this.pace = 0; this.steps = 0; this.facing = 1 }
+  constructor() { this.camera = new PerspectiveCamera(50, 1, .06, 60); this.look = { x: 0, y: 0 }; this.pace = 0; this.steps = 0; this.facing = 1; this.ahead = 0; this.straight = false }
 
   update(dt, walk, pointer, aspect, calm) {
     const c = this.camera, k = 1 - Math.exp(-dt * 4)
     this.look.x += (pointer.x - this.look.x) * k; this.look.y += (pointer.y - this.look.y) * k
     this.pace += (Math.abs(walk.v) - this.pace) * (1 - Math.exp(-dt * 6))
     const near = Math.round(walk.at), i = mod(near, N), s = side(i), off = Math.abs(walk.at - near)
-    const turn = 1 - smoothstep(off, .05, .46), w = this.facing = calm ? 1 : smoothstep(turn, 0, 1) * (1 - smoothstep(this.pace, .95, 1.9))
+    this.ahead += ((this.straight ? 1 : 0) - this.ahead) * (1 - Math.exp(-dt * 2.6))   // walking in and out you look down the street
+    const turn = 1 - smoothstep(off, .05, .46), w = this.facing = calm ? 1 : smoothstep(turn, 0, 1) * (1 - smoothstep(this.pace, .95, 1.9)) * (1 - smoothstep(this.ahead, 0, 1))
     this.steps += Math.abs(walk.v) * dt * PITCH
     const { x, y } = this.look, free = 1 - w, lean = calm ? 0 : .15 * w
 

@@ -7,7 +7,7 @@ const rows = [['Address', f.address], ['Hours', f.hours], ['Phone', f.phone], ['
 ---
 <Base title="Contact">
   <main>
-    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <a class="back" href={link('#sake')} data-alley>Back to the alley</a>
     <h1>{headline}</h1>
     <p class="lead">{body}</p>
     <dl class="credits facts-list">{rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>

@@ -6,7 +6,7 @@ const { tab } = Astro.props, drinks = tab === 'drinks'
 ---
 <Base title={drinks ? 'Drinks' : 'Menu'}>
   <main>
-    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <a class="back" href={link('#sake')} data-alley>Back to the alley</a>
     <h1>Menu</h1>
     <nav class="tabs" aria-label="Menu sections">
       <a href={link('menu/')} aria-current={drinks ? undefined : 'page'}>Food</a>

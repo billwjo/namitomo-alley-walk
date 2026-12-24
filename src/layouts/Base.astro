@@ -20,15 +20,21 @@ const { title, page = 'inner' } = Astro.props
     <meta name="robots" content="noindex" />
     <link rel="icon" href="data:," />
     <meta name="theme-color" content="#050505" />
+    {page === 'alley' && <script is:inline>document.documentElement.classList.add('live'); if (!location.hash) document.documentElement.classList.add('home')</script>}
   </head>
   <body class={page}>
     <header class="top">
-      <a class="wordmark" href={link()} data-alley>NomiTomo</a>
+      <a class="wordmark" href={link()} data-film>NomiTomo</a>
+      <a class="small film" href={link()} data-film>Back to the film</a>
+      <span class="gap"></span>
+      {page === 'alley' && <button class="small pause" type="button" data-pause>Pause</button>}
+      <button class="small" id="sound" type="button" hidden>Sound on</button>
       <a class="open" href={link('menu/')} id="open-menu">Menu</a>
     </header>
     <slot />
     <OpenMenu />
     <script>
+      import { sound } from '../components/player.js'
       const menu = document.getElementById('menu') as HTMLDialogElement, open = document.getElementById('open-menu')!
       const onAlley = document.body.classList.contains('alley')
 
@@ -43,9 +49,14 @@ const { title, page = 'inner' } = Astro.props
       const room = () => { try { return sessionStorage.getItem('room') || '' } catch { return '' } }
       if (onAlley) addEventListener('pagehide', () => { try { sessionStorage.setItem('room', location.hash) } catch {} })
       document.querySelectorAll<HTMLAnchorElement>('[data-alley]').forEach(a => {
-        if (!onAlley) { a.hash = room(); return }
+        if (!onAlley) { a.hash = room() || '#sake'; return }
         a.addEventListener('click', e => { e.preventDefault(); if (menu.open) menu.close() })
       })
+
+      const button = document.getElementById('sound')!, say = () => { button.textContent = sound.label }
+      button.hidden = false; sound.onchange = say; say()
+      button.addEventListener('click', () => sound.toggle())
+      if (!onAlley) sound.scene('alley')
 
       // Have the photocopy ready, so the menu can cut straight in.
       addEventListener('load', () => setTimeout(() => menu.querySelectorAll('img').forEach(i => { new Image().src = i.src }), 1500))

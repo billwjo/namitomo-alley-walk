@@ -5,7 +5,7 @@ import { link } from '../components/url.js'
 ---
 <Base title="Team">
   <main>
-    <a class="back" href={link()} data-alley>Back to the alley</a>
+    <a class="back" href={link('#sake')} data-alley>Back to the alley</a>
     <h1>{copy.team.headline}</h1>
     <dl class="credits names">{copy.team.people.map(p => <div><dt>{p.role}</dt><dd>{p.name}</dd></div>)}</dl>
   </main>

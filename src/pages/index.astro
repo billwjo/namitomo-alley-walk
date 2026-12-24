@@ -5,8 +5,12 @@ import { link } from '../components/url.js'
 ---
 <Base page="alley">
   <main class="picture">
-    <h1 class="sr-only">NomiTomo</h1>
     <canvas id="alley" tabindex="-1" aria-hidden="true"></canvas>
+    <div class="title">
+      <h1>NomiTomo</h1>
+      <p>Drinking buddy</p>
+      <button id="enter" type="button">Enter</button>
+    </div>
     <ol class="stills">
       {rooms.map((r, i) => (
         <li id={r.id}>
@@ -17,6 +21,7 @@ import { link } from '../components/url.js'
     </ol>
   </main>
   <footer class="bottom">
+    <button id="skip" type="button">Skip film</button>
     <nav id="track" aria-label="Rooms">
       <span class="line"><span id="playhead"></span></span>
       {rooms.map((r, i) => <a class="room" data-i={i} href={`#${r.id}`}>{r.name}</a>)}
