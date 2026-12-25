@@ -1,12 +1,10 @@
-// Turns the raw stills (kept out of git) into web-sized pictures in public/. Run: npm run prep
+// Turns the raw stills in source/stills (kept out of git) into web-sized pictures in public/. Run: npm run prep
 import sharp from 'sharp'
 import { mkdirSync } from 'node:fs'
-const src = 'NomiTomo Interactive Website/Stills/Agent_Image_-_Still_', still = {
-  sake: '1b_-_Sake_Bar_front-on', host: '2_-_Host_Stand', kissaten: '4e_-_Kissaten_front-on_two_tables',
-  yatai: '3b_-_Yatai_front-on', donburi: '5d_-_Donburi_two_tables', pachinko: '6b_-_Pachinko_front-on' }
+const rooms = ['sake', 'host', 'kissaten', 'yatai', 'donburi', 'pachinko']
 mkdirSync('public/rooms', { recursive: true }); mkdirSync('public/print', { recursive: true })
-const open = id => sharp(src + still[id] + '.png').removeAlpha()
-await Promise.all(Object.keys(still).flatMap(id => [
+const open = id => sharp(`source/stills/${id}.png`).removeAlpha()
+await Promise.all(rooms.flatMap(id => [
   open(id).resize(2400).webp({ quality: 78 }).toFile(`public/rooms/${id}.webp`),
   open(id).resize(1400).webp({ quality: 74 }).toFile(`public/rooms/${id}-s.webp`)]))
 // The open menu: a photocopy of the bar, printed red, with two black and white snapshots.

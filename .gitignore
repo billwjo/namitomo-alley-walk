@@ -2,4 +2,8 @@ node_modules
 dist
 .astro
 .DS_Store
+CLAUDE.local.md
+
+# Original stills, videos and the client brief. This repo is public: keep them out.
+source/
 NomiTomo Interactive Website/
