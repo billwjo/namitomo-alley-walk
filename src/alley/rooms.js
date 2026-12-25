@@ -86,13 +86,15 @@ export class Rooms {
       m.position.set(ex + x * c + b * n, EYE, ez - x * n + b * c); m.rotation.y = -s * Math.PI / 2 + a
     }
   }
+  /** Phones saving power only start a film during a tap: call this from one. */
+  wake() { for (const r of this.list) if (r.on && r.video.paused) r.video.play().catch(() => {}) }
   /** Rooms within two steps move; the rest wait. */
   update(dt, at, playing) {
     for (const r of this.list) {
       if (!r.ready) continue
       const u = r.material.uniforms; u.awake.value = Math.min(1, u.awake.value + dt * 1.6)
       const d = Math.abs(mod(at - r.i + N / 2, N) - N / 2), on = playing && d < 1.7
-      if (on && !r.video) { r.video = clip(base + 'rooms/' + r.id + '.mp4'); u.clip.value = moving(r.video) }
+      if (on && !r.video) { r.video = clip(base + 'rooms/' + r.id + '.mp4', document.querySelector('.picture')); u.clip.value = moving(r.video) }
       if (r.video && on !== !!r.on) { r.on = on; if (on) r.video.play().catch(() => {}); else r.video.pause() }
       if (r.video?.readyState >= 2 && r.video.currentTime > 0) u.play.value = Math.min(1, u.play.value + dt * 2)
     }

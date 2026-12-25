@@ -24,7 +24,7 @@ export class Walk {
   /** Never rest between two rooms: past 16% of the way goes on, less goes back. */
   settle() {
     const from = this.home, d = this.want - from, whole = Math.trunc(d), part = d - whole
-    this.go(from + whole + (Math.abs(part) > .16 ? Math.sign(part) : 0), clamp(.9 + Math.abs(this.want - this.at) + (1 - Math.abs(part)) * 1.1, .9, 2.4))
+    this.go(from + whole + (Math.abs(part) > .16 ? Math.sign(part) : 0), null)
   }
   step(d) { if (!this.locked) this.go((this.glide ? this.glide.to : Math.round(this.at)) + d) }
   goRoom(i) { if (this.locked) return; let d = mod(i - this.at, N); if (d > N / 2) d -= N; this.go(Math.round(this.at + d)) }
@@ -36,7 +36,7 @@ export class Walk {
     if (this.calm) { this.at = this.want = this.home = to; this.v = 0; this.arrived?.(this.room); return }
     const d = Math.abs(to - this.at)
     if (d < 1e-4) { this.at = this.want = this.home = to; this.v = 0; return }
-    this.glide = { from: this.at, to, v: this.v, t: 0, time: time ?? Math.min(5.5, 1.8 + d * .8) }
+    this.glide = { from: this.at, to, v: this.v, t: 0, time: time ?? (d < 1 ? 1.4 + d * 3 : Math.min(7.5, 3 + d * 1.4)) }   // 4.4 s from one room to the next
   }
 
   update(dt) {

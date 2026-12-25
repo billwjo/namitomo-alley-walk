@@ -48,18 +48,23 @@ function start() {
   walk.arrived = i => { if (place === 'entering') place = 'alley'; if (place === 'alley') arrive(i) }
 
   // Home: the street film, then the title. Enter dissolves the film into the alley and walks to the sake bar.
-  const reel = new Reel(link(`film/street${innerWidth < innerHeight ? '-s' : ''}.mp4`)), $ = id => document.getElementById(id)
+  const reel = new Reel(link(`film/street${innerWidth < innerHeight ? '-s' : ''}.mp4`), canvas.parentElement), $ = id => document.getElementById(id)
   const title = () => root.classList.add('titled')
+  // A phone in Low Power Mode refuses to start a film by itself: offer a button, and let any tap start it.
+  let blocked = false
+  const block = b => { blocked = b; root.classList.toggle('blocked', b) }
+  const roll = () => reel.play().then(() => block(false), e => { if (e.name === 'NotAllowedError') block(true); else if (e.name !== 'AbortError') title() })
+  const wake = () => { if (!playing) return; if (place === 'film') { if (reel.video?.paused) roll() } else rooms.wake() }
   const enter = () => {
     if (place !== 'film') return
     place = 'entering'; clock = 0; root.classList.remove('home'); root.classList.add('drawn'); sound.scene('alley'); walk.locked = false
     if (calm) { reel.alpha = 0; reel.pause(); walk.go(0); return }
-    eye.straight = true; eye.ahead = 1; walk.place(-1.45); walk.v = .4; walk.go(0, 5); canvas.focus({ preventScroll: true })
+    eye.straight = true; eye.ahead = 1; walk.place(-1.45); walk.v = .4; walk.go(0, 5); rooms.update(0, 0, playing); canvas.focus({ preventScroll: true })
   }
   const showFilm = () => {
     place = 'film'; walk.place(0); walk.locked = true; eye.straight = false; reel.alpha = 1; reel.push = 0; root.classList.add('home', 'titled')
     history.replaceState(null, '', location.pathname + location.search); said.textContent = ''
-    if (!calm && playing) reel.play().catch(title); $('enter').focus({ preventScroll: true })
+    if (!calm && playing) roll(); $('enter').focus({ preventScroll: true })
   }
   const leave = () => {
     if (place !== 'alley' && place !== 'entering') return
@@ -69,15 +74,17 @@ function start() {
   }
   if (place === 'film') {
     walk.locked = true; reel.alpha = 1; sound.scene('street')
-    if (calm) title(); else reel.play().then(() => setTimeout(title, 12500)).catch(title)
+    if (calm) title(); else { roll(); reel.video.addEventListener('playing', () => setTimeout(title, 12500), { once: true }); setTimeout(() => { if (!blocked && !reel.ready) title() }, 9000) }
     // Any touch brings the title up at once, except a press on Skip: the title would hide it before the click lands.
-    for (const k of ['pointerdown', 'wheel', 'keydown']) addEventListener(k, e => { if (place === 'film' && e.target.id !== 'skip') title() }, { passive: true })
+    for (const k of ['pointerdown', 'wheel', 'keydown']) addEventListener(k, e => { if (place === 'film' && !blocked && e.target.id !== 'skip') title() }, { passive: true })
   } else { sound.scene('alley'); arrive(first) }
+  for (const k of ['touchend', 'click', 'keydown']) addEventListener(k, e => { if (!e.target.closest?.('[data-pause]')) wake() }, { passive: true })
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake() }); addEventListener('pageshow', wake)
   $('enter').addEventListener('click', enter); $('skip').addEventListener('click', enter)
   document.querySelectorAll('[data-film]').forEach(a => a.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); $('menu').open && $('menu').close(); leave() }))
   const stops = document.querySelectorAll('[data-pause]')
   const label = () => stops.forEach(b => { b.textContent = playing ? 'Pause' : 'Play' })
-  stops.forEach(b => { b.hidden = calm; b.addEventListener('click', () => { playing = !playing; label(); if (place === 'film' || place === 'leaving') playing ? reel.play().catch(() => {}) : reel.pause() }) }); label()
+  stops.forEach(b => { b.hidden = calm; b.addEventListener('click', () => { playing = !playing; label(); if (place === 'film' || place === 'leaving') playing ? roll() : reel.pause() }) }); label()
   const pointer = control({ canvas, walk, links, line: head.parentElement })
   addEventListener('hashchange', () => { const i = ROOMS.findIndex(r => '#' + r.id === location.hash); if (i >= 0 && place === 'film') enter(); if (i >= 0 && i !== walk.room) walk.goRoom(i) })
 
